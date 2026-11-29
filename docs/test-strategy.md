@@ -1,6 +1,6 @@
 # Test strategy: UniPlace
 
-Author: [YOUR NAME, STUDENT ID] (solo project, all roles). Version 1.0, 29/11/2026.
+Author: Awab Ahmed, 60104883 (solo project, all roles). Version 1.0, 29/11/2026.
 
 ## 1. Scope and objective
 Quality assurance of UniPlace Portal (Spring Boot) and the Matching & Scheduling Engine (REST jar), against the requirements document. The goal is to find the defects with the highest business impact in the available time (about 2 days, one person), not to cover every requirement equally.

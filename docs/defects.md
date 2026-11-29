@@ -282,6 +282,12 @@ Environment for all: Linux, Java 21 (OpenJDK 21.0.13), Portal 8080, Engine 1.0.0
 - **Severity / Priority / Category:** Minor / P3 / ai
 - **Steps:** configure model `my-custom-model-7`; request feedback. **Expected:** "Model my-custom-model-7". **Actual:** "Model gpt-4o-mini" (`AiClient.DEFAULT_MODEL` used in `AiAssistantService.feedback`).
 
+## E. Specification defects (requirements review), filed as #43 to #45
+- S-01 (#43, Major, P2): OFF-02 says 72 hours, NOT-04 says a 48-hour window. Contradiction.
+- S-02 (#44, Minor, P3): PERF-04 "loads quickly" is untestable.
+- S-03 (#45, Minor, P3): INT-02 requires public holidays that are never defined; the Engine accepts 09/02/2027 and 10/03/2027.
+Full texts: issues/S-01.md to issues/S-03.md.
+
 ## D. Not yet reproduced (do NOT file before you reproduce them; reported by code review only)
 - OFF-03: when the last seat is taken the posting becomes FILLED but remaining active applications are not set to REJECTED and no notification (NOT-01) is created (`OfferService.accept`).
 - OFF-02: `responseDeadline` is the start of day plus N/24 days (not 72 hours) for offers issued by the Portal.

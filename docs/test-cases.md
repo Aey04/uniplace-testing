@@ -79,6 +79,51 @@ Result: PASS or FAIL (defect id from defects.md). Results are from a run on a fr
 
 (18 cases.)
 
+## White-box test cases (source code review and coverage)
+
+The Portal source is available, so these cases inspect the code (statement and decision level) and then confirm the behaviour on the running system. Engine cases are black-box because the Engine ships only as a jar.
+
+| ID | Module | Req | Technique | Type | Code under test | Expected | Result |
+|---|---|---|---|---|---|---|---|
+| TC-WB-001 | 1 | REL-01, APP-04 | Code review, fault injection | NF/WB | `EngineClient.checkEligibility` and `match` | an Engine error refuses the operation | FAIL #19 (exception swallowed, student eligible) |
+| TC-WB-002 | 1 | APP-04 | Code review, decision coverage on the cache | F/WB | `MatchScoreService` cache key | key contains student and posting | FAIL #20 (posting only) |
+| TC-WB-004 | 1 | APP-02 | Statement review of state sets | F/WB | `ApplicationService.countActive` | counts SUBMITTED, SHORTLISTED, INTERVIEW, OFFERED only | FAIL #32 (WITHDRAWN counted) |
+| TC-WB-010 | 2 | SEC-02 | Configuration review | NF/WB | `SecurityConfig` CSRF matchers | no exclusion for data-changing forms | FAIL #23 |
+| TC-WB-011 | 2 | SEC-07 | Static search (`th:utext`) | NF/WB | `postings/list.html` | all user text escaped (`th:text`) | FAIL #18 |
+| TC-WB-012 | 2 | USR-05 | Code review of access checks per controller method | F/WB | `ApplicationController.view`, `PostingController.update`, document download | each method calls `AccessGuard` | FAIL #15, #16, #17 |
+| TC-WB-005 | 3 | POS-04 | Boundary review of date comparison | F/WB | `PostingService.acceptsApplications` | deadline day inclusive (`!today.isAfter`) | FAIL #29 |
+| TC-WB-006 | 3 | OFF-03 | Path coverage of accept | F/WB | `OfferService.accept` | other active applications withdrawn | FAIL #31 |
+| TC-WB-007 | 3 | APP-06, APP-08 | Transition table against the specification | F/WB | `ApplicationStateMachine`, withdraw path | ACCEPTED is final | FAIL #30 |
+| TC-WB-008 | 3 | ADM-01, MAINT-02 | Code review of settings access | F/WB | `SettingsService` (static cached values) | read per request or invalidated on save | FAIL #27 |
+| TC-WB-009 | 3 | ADM-03 | Code review of de-duplication | F/WB | `AuditService` | one row per change | FAIL #28 |
+| TC-WB-013 | 3 | MAINT-01 | Coverage measurement (JaCoCo) | NF/WB | whole Portal, vendor suite (147 tests) | service layer at least 70% of lines | PASS (service layer 71% instructions, about 72% of lines in the JaCoCo table) |
+
+With the white-box cases the modules have 23, 19 and 24 test cases (66 in total).
+
+## Test case to issue map (black-box cases)
+
+| Test case | Issue | Test case | Issue |
+|---|---|---|---|
+| TC-MAT-003/004 | #1 | TC-MAT-002 | #2 |
+| TC-ELG-002 | #3 | TC-ELG-006 | #4 |
+| TC-ELG-010 | #5 | TC-RNK-001 | #6 |
+| TC-RNK-002 | #7 | TC-RNK-005, TC-PRF-002 | #8 |
+| TC-SCH-001 | #9 | TC-SCH-003 | #10 |
+| TC-SCH-005 | #11 | TC-ALW-003 | #12 |
+| TC-ALW-004 | #13 | TC-ALW-009 | #14 |
+| TC-USR-001 | #15 | TC-USR-002 | #16 |
+| TC-USR-003 | #17 | TC-SEC-003 | #18 |
+| TC-REL-002 | #19 | TC-USR-004 | #21 |
+| TC-USR-006 | #22 | TC-SEC-002 | #23 |
+| TC-SEC-001 | #24 | TC-SEC-004 | #25 |
+| TC-USR-005 | #26 | TC-ADM-001 | #27 |
+| TC-ADM-002 | #28 | TC-APP-003 | #29 |
+| TC-APP-001 | #30 | TC-OFF-001 | #31 |
+| TC-APP-002 | #32 | TC-NOT-001 | #34 |
+| TC-PRF-005 | #35 | TC-AI-001/002 | #37, #39 |
+
+Requirements reviewed statically (specification defects): OFF-02 / NOT-04 (#43), PERF-04 (#44), INT-02 holidays (#45).
+
 ## Traceability matrix (requirement to test case)
 
 | Requirement | Test cases |

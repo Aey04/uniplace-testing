@@ -51,4 +51,8 @@ Limited time (one person), no real AI provider in the lab, Maven wrapper blocked
 
 ## 11. Change log
 - 29/11/2026: first version, risk analysis and module choice.
+- 29/11/2026 (evening): first Engine probes showed many boundary errors, so Engine automation moved before UI exploration (risk: decisions about students).
+- 29/11/2026: Maven wrapper could not download in the lab sandbox; the vendor suite and JaCoCo are run on my own computer instead.
+- 29/11/2026: the AI Assistant could not be tested with a live model (no provider key); decision: test it with a local mock provider that records prompts, and by code review.
+- 30/11/2026: after seeing that the vendor suite passes 147 of 147 while many defects exist, I added white-box code-review cases to every module and a static review of the Requirements (3 specification defects, #43 to #45).
 - 30/11/2026: results added after execution (see test-cases.md).

@@ -21,3 +21,5 @@ python tests/performance/outbox_size.py   # after Coordinator > Tools > Generate
 Expected result on the delivered build: tests of known defects FAIL (20 of about 62 Engine tests, all 12 Portal defect tests; `test_REL_01` is skipped as manual). They become regression tests once the defects are fixed. Test names carry the TC id (docs/test-cases.md) and the requirement id.
 
 Manual cases (Engine stopped, broken SMTP, AI mock) are described in docs/test-cases.md and docs/defects.md.
+
+One-command run: `tests/run_all.cmd` (Windows, system already started) or `tests/run_all.sh` (Linux/macOS). The GitHub workflow `Tests` runs the Portal unit tests and JaCoCo on every push.

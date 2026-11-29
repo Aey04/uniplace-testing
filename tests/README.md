@@ -23,3 +23,5 @@ Expected result on the delivered build: tests of known defects FAIL (20 of about
 Manual cases (Engine stopped, broken SMTP, AI mock) are described in docs/test-cases.md and docs/defects.md.
 
 One-command run: `tests/run_all.cmd` (Windows, system already started) or `tests/run_all.sh` (Linux/macOS). The GitHub workflow `Tests` runs the Portal unit tests and JaCoCo on every push.
+
+AI Assistant repeated runs: `python tests/ai-eval/run_eval.py --letters L01,L05,L07,L13,L16,L17,L18,L19 --runs 5` (needs `OPENROUTER_API_KEY` in the environment; never commit it). Results and analysis: docs/ai-experiment.md.

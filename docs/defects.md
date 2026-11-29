@@ -282,6 +282,9 @@ Environment for all: Linux, Java 21 (OpenJDK 21.0.13), Portal 8080, Engine 1.0.0
 - **Severity / Priority / Category:** Minor / P3 / ai
 - **Steps:** configure model `my-custom-model-7`; request feedback. **Expected:** "Model my-custom-model-7". **Actual:** "Model gpt-4o-mini" (`AiClient.DEFAULT_MODEL` used in `AiAssistantService.feedback`).
 
+### AI-07 AI feedback scores are unstable (#46)
+- **Requirement:** AI-09. **Severity / Priority / Category:** Major / P2 / ai. Same letter differs by up to 15 points over 5 runs at temperature 1.3; 4 of 8 letters above 10 points. Evidence: docs/ai-experiment.md, issues/AI-07.md. Technique: repeated-run property test.
+
 ## E. Specification defects (requirements review), filed as #43 to #45
 - S-01 (#43, Major, P2): OFF-02 says 72 hours, NOT-04 says a 48-hour window. Contradiction.
 - S-02 (#44, Minor, P3): PERF-04 "loads quickly" is untestable.

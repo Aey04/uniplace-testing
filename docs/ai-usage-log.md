@@ -1,25 +1,22 @@
 # AI usage log
 
-Tool: Claude (Anthropic), used as an assistant for planning, test code generation, code reading and drafting. I worked alone. Dates 29-30/11/2026.
-Rule I followed: nothing is filed as a defect or written into the report unless it was reproduced on a running system or confirmed in the source code.
+Member: Awab Ahmed (60104883), solo project. Tool: Claude (Anthropic), used through Claude Code in the Claude app, 29/11/2026 to 30/11/2026.
+Rule: a defect or a number is used only if it was reproduced by running the system or confirmed in the source code.
 
-| # | Date | Task | What I asked / AI produced | Decision | Verification and reflection |
-|---|---|---|---|---|---|
-| 1 | 29/11 | Understand the brief | Read the requirements, rubric, template; summary of deliverables | Kept | Cross-checked with the rubric, R5 weights defects by severity |
-| 2 | 29/11 | Test planning | Risk table and choice of 3 primary modules | Modified | I accepted the modules, changed priorities (security before UI) |
-| 3 | 29/11 | pytest tests for the Engine | About 60 tests with BVA | Modified | Executed; 20 fail, each failure reproduced by hand with curl, and compared with the OpenAPI contract |
-| 4 | 29/11 | Portal HTTP tests | CSRF-aware helper and 12 defect tests | Modified | Fixed redirect URLs, cleanup after the tests; ran from reset |
-| 5 | 29/11 | Code review of the Portal | List of suspicious checks (access guard, cache, utext) | Kept, then verified | Every item either reproduced through the UI/HTTP or marked "not reproduced" in defects.md section D |
-| 6 | 29/11 | Mock AI server | Local OpenAI-compatible server to capture prompts and simulate slow/invalid answers | Kept | Confirmed the captured body contains name, number, GPA |
-| 7 | 29/11 | Defect drafts | Issue texts with steps, expected, actual | Modified | Re-ran steps; removed claims I could not reproduce |
-| 8 | 29-30/11 | Docs and report | Draft strategy, test cases, report | Modified | Rewritten in my words where needed, numbers checked against the test run |
+| Date | Member | Tool and model | Purpose | Prompt summary | Kept | Modified (how) | Rejected (why) |
+|---|---|---|---|---|---|---|---|
+| 29/11 | Awab | Claude | Understand the brief and plan the work | Gave the Instructions, Requirements, Rubric and template; asked for all deliverables for a solo student | Deliverable list, module choice, plan | Order of work (Engine and security first) | A UI-first plan (low risk) |
+| 29/11 | Awab | Claude | Engine tests | Asked for black-box tests of the Engine contract with boundary values | 62 pytest tests (tests/api) | Claude ran probes and corrected tests to match the contract; on 30/11 I ran them on my own computer: 20 failed, 42 passed, same as Claude's run | Expected values that the contract does not state |
+| 29/11 | Awab | Claude | Portal tests and code review | Asked for HTTP tests of the Portal and a review of the source for access control, caches, validation | 13 tests (tests/e2e), list of suspicious code | Suspicions were turned into tests or manual steps; I ran `test_USR_05_recruiter_cannot_edit_other_company_posting` myself: failed as expected | 7 suspicions that could not be reproduced (docs/defects.md, section D) |
+| 29/11 | Awab | Claude | AI Assistant tests | Asked for a local mock AI provider that records prompts and returns bad or slow answers | Mock provider and findings AI-01 to AI-06 | Claude ran the mock scenarios in its own environment. I did **not** rerun the mock; I checked AI-01 in the source code (PromptBuilder.java line 43) | Repeated live-model tests (no provider key) |
+| 29/11 | Awab | Claude | Defect drafts | Asked for issue-ready defect texts with steps, expected and actual results | 42 drafts (docs/defects.md, issues/) | I reproduced the critical ones in the browser (#15 IDOR, #17 document download, #18 XSS, #19 Engine down) and took the screenshots; the others were reproduced by Claude's scripts | Claims that the running system did not show |
+| 29/11-30/11 | Awab | Claude | Documents | Asked for strategy, test cases, report, statement, outline | Structure and content | I replaced placeholders with my name, issue numbers and my own vendor-test and coverage numbers (147/147, JaCoCo) | Statements about Git pull requests (I pushed to main) |
+| 30/11 | Awab | Claude | Setup and repository | Asked for help with Java and Python installation, running tests, and pushing to GitHub | Commands for Windows | Claude pushed the commits to my repository and created the labels and the 42 issues through the GitHub API on my request; I took over the evidence screenshots and attached them | |
 
-## Rejected AI output
-- A candidate defect that offer deadlines were wrong was dropped (not confirmed, depends on setting).
-- Initial claims about the AI Assistant quality over repeated runs were rejected: they need a real model; only prompt and code-level findings are reported.
-- A suggestion to kill processes with `pkill -f` broke the sandbox shell; replaced with port-based commands.
+## Rejected AI output (summary)
+- A suspected offer-deadline defect was dropped (not confirmed).
+- Claims about repeated-run stability of the AI Assistant were dropped (no provider key; not tested).
+- A process-killing command that broke Claude's sandbox shell was replaced by a port-based command.
 
 ## Reflection
-AI was fast at generating boundary tests and reading unfamiliar code, and it found issues I would have missed (cache keys, `utext`). Its weaknesses: it sometimes asserted behaviour that the running system did not show, and it cannot judge business severity. Therefore every defect needed a reproduction and my own severity decision. I would not use AI output for the grade-relevant claims without running them.
-
-[TODO before submission: add your own entries (what you personally ran or changed) and delete anything that is not true for you.]
+The AI was fast at generating boundary tests and reading the source code, and it found defects that a manual test would probably miss (cache keys, `th:utext`, caches ignoring input). Its weakness was claiming behaviour that the running system did not show, so every defect needed a reproduction. Business severity was my decision. The commits and the issues were created by the AI assistant under my account on my instruction; the evidence screenshots and the local test runs were done by me. Not covered: the AI Assistant with a real model.
